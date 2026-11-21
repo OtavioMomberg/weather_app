@@ -80,7 +80,7 @@ Widget _getImage({
     DateTime.now().hour >= 12 
       ? maxTempIconURL : minTempIconURL,
     width: 35,
-    errorBuilder: (context, _, _) 
-      => const Icon(Icons.broken_image),
+    errorBuilder: (context, _, _) => 
+      const Icon(Icons.broken_image),
   );
 }

@@ -14,7 +14,6 @@ class _HomeScreenState extends State<HomeScreen> with SnackbarMixin {
   @override
   void initState() {
     super.initState();
-
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       await weather.updateWeatherData();
       if (weather.getDataChanged) {
