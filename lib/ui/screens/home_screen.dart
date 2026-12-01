@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:weather_app/core/exports/home_screen_core_exports.dart';
-import 'package:weather_app/core/themes/app_themes.dart';
+import 'package:weather_app/core/constants/themes/app_themes.dart';
 
 
 class const HomeScreen({super.key}) extends StatefulWidget {
@@ -108,7 +108,7 @@ class _HomeScreenState extends State<HomeScreen> with SnackbarMixin {
                   Expanded(
                     child: ExtraInfoCard(
                       title: "Pressão (mbar)", 
-                      content: "${weather.getCurrent.pressureMB}",
+                      content: "${weather.getCurrent.pressureMB.toInt()}",
                     ),
                   ),
                   Expanded(

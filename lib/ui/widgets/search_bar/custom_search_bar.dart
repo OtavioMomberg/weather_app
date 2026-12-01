@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:weather_app/ui/controllers/city_controller.dart';
-import 'package:weather_app/core/themes/app_colors.dart';
-import 'package:weather_app/core/themes/app_themes.dart';
+import 'package:weather_app/core/constants/themes/app_colors.dart';
+import 'package:weather_app/core/constants/themes/app_themes.dart';
 import 'package:weather_app/core/utils/debouncer.dart';
 import 'package:weather_app/ui/widgets/search_bar/suggestion_options.dart';
 

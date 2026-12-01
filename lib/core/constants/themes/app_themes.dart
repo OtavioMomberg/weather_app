@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:weather_app/core/themes/app_colors.dart';
+import 'package:weather_app/core/constants/themes/app_colors.dart';
 
 final class const AppThemes._() {
   static const gradient = LinearGradient(
@@ -72,7 +72,7 @@ final class const AppThemes._() {
   static const midPadding = EdgeInsets.all(14);
   static const snackBarPadding = EdgeInsets.symmetric(horizontal: 10, vertical: 15);
 
-  static const stdBorderRadius = BorderRadius.all(.circular(12));
+  static const stdBorderRadius = BorderRadius.all(.circular(10));
   static const searchBarBorderRadius = BorderRadius.all(.circular(25));
 
   static const searchBorder = RoundedRectangleBorder(

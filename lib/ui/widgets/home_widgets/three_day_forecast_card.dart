@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:weather_app/core/themes/app_colors.dart';
+import 'package:weather_app/core/constants/themes/app_colors.dart';
 import 'package:weather_app/data/models/forecast_model.dart';
 import 'package:weather_app/ui/widgets/general_card.dart';
 

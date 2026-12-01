@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:weather_app/core/exports/home_screen_core_exports.dart';
 import 'package:weather_app/ui/controllers/city_controller.dart';
 
 class const SuggestionOptions({
@@ -15,24 +16,41 @@ class const SuggestionOptions({
           mainAxisSize: .min,
           children: [
             ...cities.map((city) {
-              return ListTile(
-                onTap: () {
-                  controller.closeView(city.name);
-                  cityController..addCityToHistory(city: city)
-                    ..addHistoryToSuggestions();
-                },
-                title: Text(city.name),
-                subtitle: Text(
-                  "${city.region}, ${city.country}",
-                  style: Theme.of(context).textTheme.labelSmall,
-                ),
-                trailing: IconButton(
-                  onPressed: () {
-                    cityController.getCityHistory.
-                      removeWhere((e) => e.name == city.name);
-                    cityController.addHistoryToSuggestions();
+              return Padding(
+                padding: const .all(5),
+                child: GeneralCard(
+                  onTap: () {
+                    controller.closeView(city.name);
+                    cityController..addCityToHistory(city: city)
+                      ..addHistoryToSuggestions();
                   },
-                  icon: const Icon(Icons.close),
+                  child: Row(
+                    mainAxisAlignment: .spaceBetween,
+                    children: [
+                      Column(
+                        spacing: 5,
+                        crossAxisAlignment: .start,
+                        children: [
+                          Text(
+                            city.name,
+                            style: Theme.of(context).textTheme.headlineMedium,
+                          ),
+                          Text(
+                            "${city.region}, ${city.country}",
+                            style: Theme.of(context).textTheme.labelSmall,
+                          ),
+                        ],   
+                      ),
+                      IconButton(
+                        onPressed: () {
+                          cityController.getCityHistory.
+                            removeWhere((e) => e.name == city.name);
+                          cityController.addHistoryToSuggestions();
+                        },
+                        icon: const Icon(Icons.close),
+                      ),
+                    ],
+                  ),
                 ),
               );
             }),

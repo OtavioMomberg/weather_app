@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:weather_app/core/themes/app_colors.dart';
+import 'package:weather_app/core/constants/themes/app_colors.dart';
 import 'package:weather_app/data/models/hour_by_hour_model.dart';
 import 'package:weather_app/ui/widgets/general_card.dart';
+
+const itemExtent = 100.0;
 
 class const OneDayForecastCard({
   required final List<HourByHourModel> hourByHour,
@@ -48,7 +50,7 @@ class _OneDayForecastCardState extends State<OneDayForecastCard> {
               scrollDirection: .horizontal,
               itemCount: widget.hourByHour.length,
               controller: _controller,
-              itemExtent: 100,
+              itemExtent: itemExtent,
               itemBuilder: (context, index) {
                 return GeneralCard(
                   padding: .symmetric(vertical: 14),
@@ -78,13 +80,11 @@ class _OneDayForecastCardState extends State<OneDayForecastCard> {
   }
 
   void _getCurrentHour() {
-    double hour = DateTime.now().hour * 100;
+    double hour = DateTime.now().hour * itemExtent;
 
-    if (_controller.offset > hour) {
-      hour = (_controller.offset-hour) * -1;
-    } else {
-      hour -= _controller.offset;
-    }
+    hour = (_controller.offset > hour) 
+      ? (_controller.offset-hour) * -1
+      : hour - _controller.offset;
 
     _controller.animateTo(
       _controller.offset + hour, 

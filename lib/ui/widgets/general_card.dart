@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:weather_app/core/themes/app_themes.dart';
+import 'package:weather_app/core/constants/themes/app_themes.dart';
 
 class const GeneralCard({
   final BorderRadius borderRadius = AppThemes.stdBorderRadius,
